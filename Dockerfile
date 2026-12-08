@@ -53,7 +53,8 @@ COPY frontend/ ./frontend/
 COPY VERSION ./VERSION
 COPY config.example.yaml ./config.default.yaml
 COPY entrypoint.sh ./entrypoint.sh
-RUN chmod +x ./entrypoint.sh
+COPY railway_entrypoint.py ./railway_entrypoint.py
+RUN chmod +x ./entrypoint.sh ./railway_entrypoint.py
 
 # 面向用户的说明文档：Docker 用户本地无源码、镜像此前也不含这些文件，
 # 导致「给 Claude 的使用指南」（README）指向的 docs/CLAUDE_PROMPT.md 拿不到，
@@ -93,4 +94,4 @@ ENV OMBRE_EMBED_BACKEND=api
 
 EXPOSE 8000
 
-ENTRYPOINT ["./entrypoint.sh"]
+ENTRYPOINT ["python", "./railway_entrypoint.py"]
