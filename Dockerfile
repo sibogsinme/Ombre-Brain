@@ -70,9 +70,8 @@ COPY kernel/ ./kernel/
 COPY README.md ./README.md
 COPY CHANGELOG.md ./CHANGELOG.md
 
-# Persistent mount point: bucket data
-# 持久化挂载点：记忆数据
-VOLUME ["/app/buckets"]
+# Persistent data is mounted by Railway at /app/buckets.
+# Railway 通过平台 Volume 挂载 /app/buckets；Dockerfile 不声明 VOLUME。
 
 # Default to streamable-http for container (remote access)
 # 容器场景默认用 streamable-http
